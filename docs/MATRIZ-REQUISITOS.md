@@ -12,6 +12,6 @@
 | F1-COVERAGE | cada uma das 105 normas encontrada nas três ordens | `python scripts/aceite_cobertura_total.py` | PASS: 315 checks |
 | F1-VIG | toda norma com vigência explicitamente confirmada | `python scripts/portao_qualidade.py` | FAIL: 12 desconhecidas |
 | F1-AUDIT | auditoria externa do commit publicado | `python scripts/conferir_auditoria.py` + `auditorias/fase-1.json` | FAIL: relatório parcial, achado alto aberto |
-| F1-PUB | pré-release e download de volta | evidência do GitHub | NOT_RUN |
+| F1-PUB | pré-release e download de volta | `registros/prova-fase1-release.txt` | PASS: release e clone verificados |
 
 O conjunto não é uma declaração de conclusão: os itens FAIL/NOT_RUN permanecem bloqueadores da Fase 1.
