@@ -6,7 +6,7 @@ PROGRESSO DO PROJETO: 15% (progresso.py é a fonte autoritativa)
 Fase atual: 1, Pacote Essencial: 77.5% (provas locais passaram; portão de vigência e auditoria ainda abertos)
 Já dá para usar: pacote local commitado e empacotado; ainda não há release publicado nem aprovação de auditoria.
 Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos; duplicatas exatas zeradas; pacote dentro dos limites; 40 buscas aceitas nas três ordens; ADR, threat model, rollback, matriz e documentação operacional adicionados.
-Falta nesta fase: o portão de qualidade tem 12 vigências desconhecidas; equivalência semântica completa, publicação pré-release, download de volta do GitHub e auditoria externa ainda não foram concluídos.
+Falta nesta fase: o portão de qualidade tem 12 vigências desconhecidas; a auditoria independente foi recebida como PARTIAL com um achado alto aberto; equivalência semântica completa e release oficial ainda não foram concluídas.
 Previsão desta fase: ainda sem base para prever (apenas uma etapa da Fase 1 concluída).
 Previsão do projeto: ainda sem base para prever (menos de três etapas concluídas).
 Confiança: média; a coleta e os testes locais foram executados, mas o portão de vigência, publicação e auditoria ainda não foram concluídos.
@@ -29,6 +29,7 @@ Preciso de você: nada nesta etapa.
 - `python scripts/empacotar.py 25406a993ff222dd2316cbd98e7083bb7b5c3c09 <arquivo.tar.gz>`: `exit 0`; `ENTRIES=115`, `COMPRESSED=2.73 MiB`, `UNCOMPRESSED=10.73 MiB`, `SEARCHABLE_FILES=105`, `SEARCHABLE_BYTES=10.63 MiB`, sem symlinks/PAX; saída em `registros/prova-fase1-pacote.txt`, SHA-256 `FE3C4816C3CA07AFB4124756832B2312FBBDC2E6FCD645CB8F5923CD1A95B300`.
 - `python scripts/aceite_fase1.py`: `exit 0`; `CASOS=40`, `COBERTURA_NORMAS=40/105`, `CHECKS=120`, `CASOS_PASSARAM=40`, `FALHAS=0`; saída em `registros/prova-fase1-aceite.txt`, SHA-256 `71EE5737A47A92B8A08DEC5D9635F6437C99B484048F9C3FA87C6BF606FFAF9F`.
 - `python scripts/conferir_textos.py`: `exit 0`; `NORMAS_COMPARADAS=105`, `DIFERENCAS=0`; saída em `registros/prova-fase1-conferencia.txt`, SHA-256 `2E21E5D7F37468E14B03F813264DD85788A21AC4000AD58EF205118C38B9FAF7`.
+- `python scripts/conferir_auditoria.py`: `exit 1`; relatório `auditorias/fase-1.json` vinculado ao SHA `75035ba`; resultado `partial`, 1 achado alto aberto; saída em `registros/prova-fase1-auditoria.txt`, SHA-256 `DC35783919C4F204A10D8FDE64AD06F81A3E796835ADC0D722F326A7C5FBCF70`.
 - Senado: `102` consultas numeradas resolvidas, `2` não encontradas após duas tentativas (`LEI 8.935/1995` e `LEI 11.079/2005`). A fonte oficial `normas.leg.br` identificou correções de ano/data como `8.935/1994` e `11.079/2004`; o catálogo foi corrigido e a discrepância fica registrada em `registros/falhas-senado.jsonl`.
 - Medição do volume C: `735529107456` bytes livres (`685,01 GiB`); limite operacional desta execução: metade do livre, sem ultrapassar 60 GB para novas coletas.
 - Fontes locais reaproveitáveis identificadas fora deste clone: árvores extraídas de `lexifina/brazil-law`, `danalec/legalize-br` e `ctresb/leis`; o staging do build anterior permanece fora deste repositório e não é tratado como pacote publicado.

@@ -1,0 +1,2 @@
+AUDITORIA=FAIL commit=75035ba13ca6f782b0d033253b8bbf95a27e059d achados_bloqueadores=1 resultado=partial
+AUDITORIA_EXIT=1

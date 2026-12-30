@@ -1,0 +1,34 @@
+{
+  "commit": "75035ba13ca6f782b0d033253b8bbf95a27e059d",
+  "auditor": "Codex - auditoria independente",
+  "resultado": "partial",
+  "achados": [
+    {
+      "id": "A-001",
+      "severidade": "alta",
+      "arquivo": "scripts/portao_qualidade.py:43-68; manifesto.json:unknown=12",
+      "reproducao": "python scripts/portao_qualidade.py -> NORMAS=105, FALHAS_PORTAO=0, VIGENCIA_PENDENTE=12, exit 1",
+      "impacto": "O gate de vigencia nao confirma explicitamente todas as 105 normas.",
+      "correcao": "Confirmar oficialmente as 12 normas pendentes ou exclui-las do pacote aprovado e rerodar o portao.",
+      "status": "aberto"
+    },
+    {
+      "id": "A-002",
+      "severidade": "media",
+      "arquivo": "scripts/verificar_duplicatas.py:25-31",
+      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0",
+      "impacto": "A verificacao nao cobre duplicatas semanticamente equivalentes.",
+      "correcao": "Executar uma verificacao semantica independente ou registrar formalmente essa limitacao no criterio de aceite.",
+      "status": "aberto"
+    },
+    {
+      "id": "A-003",
+      "severidade": "baixa",
+      "arquivo": "scripts/aceite_fase1.py:saida de execucao",
+      "reproducao": "python scripts/aceite_fase1.py -> CASOS=40, COBERTURA_NORMAS=40/105, CHECKS=120, CASOS_PASSARAM=40, exit 0",
+      "impacto": "O aceite passa, mas os casos exercitam 40 das 105 normas; nao ha cobertura individual completa do corpus.",
+      "correcao": "Ampliar os casos para cobrir todas as normas ou declarar cobertura representativa como limite aceito.",
+      "status": "aberto"
+    }
+  ]
+}
