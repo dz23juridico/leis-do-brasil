@@ -1,0 +1,12 @@
+{
+  "commit": "f13274f65f178e33b9dbbea060d9f3a380789267",
+  "auditor": "Codex",
+  "resultado": "aprovado_com_ressalvas",
+  "achados": [
+    {
+      "severidade": "média",
+      "status": "aberto",
+      "descricao": "python scripts/aceite_fase2.py --pacote escreve leis-essencial-PARCIAL.sqlite e o manifesto no diretório de execução; para preservar o modo somente leitura, o comando foi executado em uma cópia temporária do checkout e retornou exit code 0 com MANIFESTO_HASH=PASS."
+    }
+  ]
+}

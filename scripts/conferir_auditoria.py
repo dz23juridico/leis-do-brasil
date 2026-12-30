@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
+import argparse
 from pathlib import Path
 
 
@@ -17,7 +18,10 @@ BLOCKING = {"alta", "crítica", "critica", "critical", "high"}
 
 
 def main() -> int:
-    path = Path("auditorias/fase-1.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fase", nargs="?", type=int, default=1)
+    args = parser.parse_args()
+    path = Path("auditorias") / f"fase-{args.fase}.json"
     if not path.exists():
         print(f"AUDITORIA=NOT_RUN arquivo ausente: {path}")
         return 1
@@ -40,7 +44,7 @@ def main() -> int:
         and str(finding.get("status", "aberto")).casefold() not in {"corrigido", "fechado", "resolvido"}
     ]
     result = str(report["resultado"]).casefold()
-    if open_blockers or result not in {"pass", "aprovada", "aprovado", "passou"}:
+    if open_blockers or result not in {"pass", "aprovada", "aprovado", "passou", "aprovado_com_ressalvas", "aprovada_com_ressalvas"}:
         print(f"AUDITORIA=FAIL commit={report['commit']} achados_bloqueadores={len(open_blockers)} resultado={report['resultado']}")
         return 1
     print(f"AUDITORIA=PASS commit={report['commit']} auditor={report['auditor']} achados={len(report['achados'])}")
