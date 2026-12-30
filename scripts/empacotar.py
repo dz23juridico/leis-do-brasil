@@ -181,7 +181,12 @@ def _validate(archive: Path) -> dict[str, int]:
 
         if member.isfile():
             uncompressed += member.size
-            if member_path.startswith("acervo/") and member_path.lower().endswith(".md"):
+            # `git archive` normally adds a release prefix (for example
+            # `leis-do-brasil-<sha>/`).  Validate the corpus path after that
+            # prefix instead of silently reporting zero searchable files.
+            acervo_marker = "acervo/"
+            acervo_index = member_path.find(acervo_marker)
+            if acervo_index >= 0 and member_path.lower().endswith(".md"):
                 searchable_files += 1
                 searchable_bytes += member.size
 
