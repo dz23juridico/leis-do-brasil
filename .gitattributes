@@ -1,5 +1,6 @@
 scripts/ export-ignore
 registros/ export-ignore
+*.txt text eol=lf
 docs/ export-ignore
 README.md export-ignore
 NOTICE.md export-ignore

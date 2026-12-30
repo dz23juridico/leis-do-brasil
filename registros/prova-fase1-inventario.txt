@@ -1,4 +1,6 @@
 TOTAL=105
-TIPOS=Constituição:1,decreto-lei:6,lei-complementar:8,lei:87,decreto:3
+TIPOS=Constitui��o:1,decreto-lei:6,lei-complementar:8,lei:87,decreto:3
 URN_DUPLICADA=0
 CAMPOS_OBRIGATORIOS=preenchidos
+COMMIT=fd3cfe6853cbdda1663c98abee0a4218040ec421
+INVENTARIO_EXIT=0

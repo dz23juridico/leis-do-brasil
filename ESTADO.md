@@ -2,11 +2,11 @@
 
 ## Checkpoint — início da Fase 1
 
-PROGRESSO DO PROJETO: aproximadamente 16% (progresso.py é a fonte autoritativa)
-Fase atual: 1, Pacote Essencial: 27.5% (coleta e documentação passaram; qualidade/aceite ainda abertos)
+PROGRESSO DO PROJETO: 15% (progresso.py é a fonte autoritativa)
+Fase atual: 1, Pacote Essencial: 77.5% (provas locais passaram; portão de vigência e auditoria ainda abertos)
 Já dá para usar: pacote local commitado e empacotado; ainda não há release publicado nem aprovação de auditoria.
-Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos; duplicatas zeradas; pacote dentro dos limites; 40 buscas aceitas nas três ordens.
-Falta nesta fase: o portão de qualidade ainda tem 6 vigências desconhecidas; publicar pré-lançamento, baixar de volta do GitHub e receber auditoria externa.
+Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos; duplicatas exatas zeradas; pacote dentro dos limites; 40 buscas aceitas nas três ordens; ADR, threat model, rollback, matriz e documentação operacional adicionados.
+Falta nesta fase: o portão de qualidade tem 12 vigências desconhecidas; equivalência semântica completa, publicação pré-release, download de volta do GitHub e auditoria externa ainda não foram concluídos.
 Previsão desta fase: ainda sem base para prever (apenas uma etapa da Fase 1 concluída).
 Previsão do projeto: ainda sem base para prever (menos de três etapas concluídas).
 Confiança: média; a coleta e os testes locais foram executados, mas o portão de vigência, publicação e auditoria ainda não foram concluídos.
