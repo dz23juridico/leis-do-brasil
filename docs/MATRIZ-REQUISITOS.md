@@ -9,7 +9,7 @@
 | F1-PKG | limites do arquivo e ausência de links/PAX | `python scripts/empacotar.py` | PASS executado |
 | F1-SEARCH | 40 casos, 3 ordens, 120 checks | `python scripts/aceite_fase1.py` | PASS executado |
 | F1-VIG | toda norma com vigência explicitamente confirmada | `python scripts/portao_qualidade.py` | FAIL: 12 desconhecidas |
-| F1-AUDIT | auditoria externa do commit publicado | relatório em `auditorias/` | NOT_RUN |
+| F1-AUDIT | auditoria externa do commit publicado | `python scripts/conferir_auditoria.py` + relatório em `auditorias/` | NOT_RUN |
 | F1-PUB | pré-release e download de volta | evidência do GitHub | NOT_RUN |
 
 O conjunto não é uma declaração de conclusão: os itens FAIL/NOT_RUN permanecem bloqueadores da Fase 1.
