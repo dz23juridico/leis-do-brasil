@@ -4,7 +4,7 @@
 
 PROGRESSO DO PROJETO: 15% (progresso.py é a fonte autoritativa)
 Fase atual: 1, Pacote Essencial: 77.5% (provas locais passaram; portão de vigência e auditoria ainda abertos)
-Já dá para usar: pacote local commitado e empacotado; ainda não há release publicado nem aprovação de auditoria.
+Já dá para usar: pacote local commitado, empacotado e publicado no pré-release `v0.1.0-rc.2`; a aprovação da auditoria ainda está pendente.
 Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos; duplicatas exatas zeradas; triagem lexical de 5.460 pares sem candidatos; pacote dentro dos limites; 40 buscas aceitas nas três ordens e cobertura individual 105/105 nas três ordens; ADR, threat model, rollback, matriz e documentação operacional adicionados.
 Falta nesta fase: o portão de qualidade tem 11 vigências desconhecidas; 1 revogação foi confirmada oficialmente; a auditoria independente foi recebida como PARTIAL com um achado alto aberto; equivalência semântica humana ainda não foi concluída. O pré-release foi publicado e baixado de volta com 105 normas.
 Previsão desta fase: ainda sem base para prever (apenas uma etapa da Fase 1 concluída).
