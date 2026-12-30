@@ -5,7 +5,13 @@ from pathlib import Path
 
 
 def main() -> int:
-    required = ["README.md", "NOTICE.md", "LICENSE", "docs/FONTES.md", "manifesto.json", "ENTREGA_APP.md", ".gitattributes"]
+    required = [
+        "README.md", "NOTICE.md", "LICENSE", "docs/FONTES.md", "manifesto.json",
+        "ENTREGA_APP.md", ".gitattributes", "llms.txt", "CITATION.cff",
+        "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
+        "docs/ADR-001-pacote-essential.md", "docs/THREAT-MODEL.md",
+        "docs/ROLLBACK.md", "docs/MATRIZ-REQUISITOS.md",
+    ]
     missing = [x for x in required if not Path(x).exists()]
     manifest = json.loads(Path("manifesto.json").read_text(encoding="utf-8"))
     errors = list(missing)

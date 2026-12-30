@@ -21,7 +21,7 @@ texto_sha256: "df545c5a3e7ea7b2ac22e3f35a3bc601c7aa11f77ccde3f1f78aeca8320809f8"
 artigos: "283"
 versao_acervo: "fase1-normas-leg-br-2026-12-30"
 situacao: "parcial"
-fonte_vigencia: "Senado + normas.leg.br compilação Current"
+fonte_vigencia: "normas.leg.br compilação Current; relações do Senado apenas como evidência auxiliar"
 senado_atualizado_em: null
 relacoes_senado: 0
 ---

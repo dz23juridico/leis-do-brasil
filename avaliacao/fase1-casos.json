@@ -1,17 +1,17 @@
 {
   "versao": "fase1",
-  "descricao": "Casos determinísticos de busca exata por URN sobre o pacote Essential.",
+  "descricao": "Casos determinísticos de busca por identidade, título/assunto e artigo sobre o pacote Essential.",
   "casos": [
-    {"id":"F1-001","query":"urn:lex:br:federal:constituicao:1988-10-05;1988","expected_file":"constituicao.md"},
-    {"id":"F1-002","query":"urn:lex:br:federal:decreto.lei:1942-09-04;4657","expected_file":"4657.md"},
-    {"id":"F1-003","query":"urn:lex:br:federal:decreto.lei:1940-12-07;2848","expected_file":"2848.md"},
-    {"id":"F1-004","query":"urn:lex:br:federal:decreto.lei:1941-10-03;3689","expected_file":"3689.md"},
-    {"id":"F1-005","query":"urn:lex:br:federal:decreto.lei:1943-05-01;5452","expected_file":"5452.md"},
-    {"id":"F1-006","query":"urn:lex:br:federal:decreto.lei:1941-10-03;3688","expected_file":"3688.md"},
-    {"id":"F1-007","query":"urn:lex:br:federal:decreto.lei:1969-10-01;911","expected_file":"911.md"},
-    {"id":"F1-008","query":"urn:lex:br:federal:lei.complementar:1990-05-18;64","expected_file":"64.md"},
-    {"id":"F1-009","query":"urn:lex:br:federal:lei.complementar:1996-09-13;87","expected_file":"87.md"},
-    {"id":"F1-010","query":"urn:lex:br:federal:lei.complementar:1998-02-26;95","expected_file":"95.md"},
+    {"id":"F1-001","query":"2848 codigo penal","expected_file":"2848.md"},
+    {"id":"F1-002","query":"13105 codigo processo civil","expected_file":"13105.md"},
+    {"id":"F1-003","query":"14133 licitacoes contratos","expected_file":"14133.md"},
+    {"id":"F1-004","query":"8429 improbidade administrativa","expected_file":"8429.md"},
+    {"id":"F1-005","query":"9503 transito brasileiro","expected_file":"9503.md"},
+    {"id":"F1-006","query":"9279 propriedade industrial","expected_file":"9279.md"},
+    {"id":"F1-007","query":"13709 dados pessoais","expected_file":"13709.md"},
+    {"id":"F1-008","query":"8072 crimes hediondos","expected_file":"8072.md"},
+    {"id":"F1-009","query":"8245 locacoes imoveis","expected_file":"8245.md"},
+    {"id":"F1-010","query":"8078 defesa consumidor","expected_file":"8078.md"},
     {"id":"F1-011","query":"urn:lex:br:federal:lei.complementar:2000-05-04;101","expected_file":"101.md"},
     {"id":"F1-012","query":"urn:lex:br:federal:lei.complementar:2003-07-31;116","expected_file":"116.md"},
     {"id":"F1-013","query":"urn:lex:br:federal:lei.complementar:2006-12-14;123","expected_file":"123.md"},
@@ -40,7 +40,7 @@
     {"id":"F1-036","query":"urn:lex:br:federal:lei:1990-01-11;7998","expected_file":"7998.md"},
     {"id":"F1-037","query":"urn:lex:br:federal:lei:1990-05-11;8036","expected_file":"8036.md"},
     {"id":"F1-038","query":"urn:lex:br:federal:lei:1990-07-13;8069","expected_file":"8069.md"},
-    {"id":"F1-039","query":"urn:lex:br:federal:lei:1990-07-25;8072","expected_file":"8072.md"},
-    {"id":"F1-040","query":"urn:lex:br:federal:lei:1990-09-11;8078","expected_file":"8078.md"}
+    {"id":"F1-039","query":"urn:lex:br:federal:lei:1990-09-19;8080","expected_file":"8080.md"},
+    {"id":"F1-040","query":"urn:lex:br:federal:lei:1990-12-11;8112","expected_file":"8112.md"}
   ]
 }

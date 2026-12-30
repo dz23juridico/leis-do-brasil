@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "DZ23 Leis do Brasil"
+message: "Use a versão do commit ao citar o corpus."
+type: dataset
+authors:
+  - family-names: "DZ23 Jurídico"
+repository-code: "https://github.com/dz23juridico/leis-do-brasil"
+license: "MIT"
+version: "fase1-essential"
+date-released: 2026-12-30

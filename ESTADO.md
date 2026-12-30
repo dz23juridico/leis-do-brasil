@@ -2,14 +2,14 @@
 
 ## Checkpoint — início da Fase 1
 
-PROGRESSO DO PROJETO: 6%  (antes: 5%)
+PROGRESSO DO PROJETO: aproximadamente 16% (progresso.py é a fonte autoritativa)
 Fase atual: 1, Pacote Essencial: 27.5% (coleta e documentação passaram; qualidade/aceite ainda abertos)
-Já dá para usar: ainda não há pacote publicado neste clone.
-Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos.
-Falta nesta fase: o portão de qualidade ainda tem 6 vigências desconhecidas; construir o pacote com limites, executar aceite, publicar pré-lançamento e receber auditoria externa.
+Já dá para usar: pacote local commitado e empacotado; ainda não há release publicado nem aprovação de auditoria.
+Feito agora: inventário fechado com 105 normas, textos oficiais baixados para 105/105, hashes e licenças presentes; comparação textual 105/105 sem diferenças; documentação e manifesto conferidos; duplicatas zeradas; pacote dentro dos limites; 40 buscas aceitas nas três ordens.
+Falta nesta fase: o portão de qualidade ainda tem 6 vigências desconhecidas; publicar pré-lançamento, baixar de volta do GitHub e receber auditoria externa.
 Previsão desta fase: ainda sem base para prever (apenas uma etapa da Fase 1 concluída).
 Previsão do projeto: ainda sem base para prever (menos de três etapas concluídas).
-Confiança: média; o clone e o disco foram verificados, mas as fontes oficiais ainda não foram coletadas.
+Confiança: média; a coleta e os testes locais foram executados, mas o portão de vigência, publicação e auditoria ainda não foram concluídos.
 Bloqueios e quem resolve: nenhum bloqueio técnico confirmado.
 Preciso de você: nada nesta etapa.
 
@@ -25,6 +25,10 @@ Preciso de você: nada nesta etapa.
 - `python scripts/verificar_duplicatas.py`: `exit 0`; `NORMAS=105`, `URN_DUPLICADA=0`, `FALHAS=0`.
 - `python scripts/portao_qualidade.py`: `exit 1` de forma esperada; `FALHAS_PORTAO=0`, mas `VIGENCIA_PENDENTE=6`.
 - `python scripts/verificar_documentacao.py`: `exit 0`; `ARQUIVOS_OBRIGATORIOS=7`, `MANIFESTO_NORMAS=105`, `FALHAS=0`; saída em `registros/prova-fase1-documentacao.txt`, SHA-256 `A704896F16837B06A80013F4DD10E994D62557243A7381C406F8BD1838CC4966`.
+- `python scripts/verificar_duplicatas.py`: `exit 0`; `NORMAS=105`, `URN_DUPLICADA=0`, `FALHAS=0`; saída em `registros/prova-fase1-duplicatas.txt`, SHA-256 `5ED695D66BDB594451C5E669402893BBD8932E3EEC088B1F482EE6A71973D455`.
+- `python scripts/empacotar.py b234570bf60ef0e7c13c34cb086f36e218fafde2 <arquivo.tar.gz>`: `exit 0`; `ENTRIES=118`, `COMPRESSED=2.73 MiB`, `UNCOMPRESSED=10.72 MiB`, `SEARCHABLE_FILES=105`, `SEARCHABLE_BYTES=10.62 MiB`, sem symlinks/PAX; saída em `registros/prova-fase1-pacote.txt`, SHA-256 `B8E6C6ADE8489C52D0EE4F2050E7419F927F5FB760D7F9730FCE55A2AB011185`.
+- `python scripts/aceite_fase1.py`: `exit 0`; `CASOS=40`, `CHECKS=120`, `CASOS_PASSARAM=40`, `FALHAS=0`; saída em `registros/prova-fase1-aceite.txt`, SHA-256 `CC8459F7F757CE3C32AA40C2F9F84E7DBF3C78625161A1AC4AC036DF13FB792F`.
+- `python scripts/conferir_textos.py`: `exit 0`; `NORMAS_COMPARADAS=105`, `DIFERENCAS=0`; saída em `registros/prova-fase1-conferencia.txt`, SHA-256 `2E21E5D7F37468E14B03F813264DD85788A21AC4000AD58EF205118C38B9FAF7`.
 - Senado: `102` consultas numeradas resolvidas, `2` não encontradas após duas tentativas (`LEI 8.935/1995` e `LEI 11.079/2005`). A fonte oficial `normas.leg.br` identificou correções de ano/data como `8.935/1994` e `11.079/2004`; o catálogo foi corrigido e a discrepância fica registrada em `registros/falhas-senado.jsonl`.
 - Medição do volume C: `735529107456` bytes livres (`685,01 GiB`); limite operacional desta execução: metade do livre, sem ultrapassar 60 GB para novas coletas.
 - Fontes locais reaproveitáveis identificadas fora deste clone: árvores extraídas de `lexifina/brazil-law`, `danalec/legalize-br` e `ctresb/leis`; o staging do build anterior permanece fora deste repositório e não é tratado como pacote publicado.
