@@ -1,5 +1,5 @@
 {
-  "commit": "dc34a11e54c5eed0198d75bb5efd8b99f1f835c2",
+  "commit": "901ad2dfa3eeebf38f728f838db051bdb55054bc",
   "auditor": "Codex - auditoria independente",
   "resultado": "partial",
   "achados": [
@@ -16,9 +16,9 @@
       "id": "A-002",
       "severidade": "media",
       "arquivo": "scripts/verificar_duplicatas.py:25-31",
-      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0 no SHA dc34a11e54c5eed0198d75bb5efd8b99f1f835c2",
-      "impacto": "A verificacao nao cobre duplicatas semanticamente equivalentes.",
-      "correcao": "Executar uma verificacao semantica independente ou registrar formalmente essa limitacao no criterio de aceite.",
+      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0; python scripts/verificar_equivalencia.py -> PARES_AVALIADOS=5460, CANDIDATOS_EQUIVALENCIA_LEXICAL=0, DECISAO_AUTOMATICA=NAO_REMOVE, exit 0",
+      "impacto": "A triagem lexical nao encontrou candidatos, mas equivalencia semantica humana continua NOT_TESTED.",
+      "correcao": "Executar revisao semantica humana independente ou registrar formalmente essa limitacao no criterio de aceite.",
       "status": "aberto"
     }
   ]
