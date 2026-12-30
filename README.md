@@ -4,7 +4,7 @@ Acervo aberto de legislação federal brasileira, em Markdown, para consulta loc
 
 ## Estado atual
 
-`manifesto.json` é a fonte dos números. O pacote de conteúdo passou as checagens de duplicata e comparação textual (`105/105`, `DIFERENCAS=0`). Doze fichas têm `situacao: desconhecida` porque a fonte não entregou uma versão `Current` verificável; isso não é uma garantia de vigência.
+`manifesto.json` é a fonte dos números. O pacote de conteúdo passou as checagens de duplicata e comparação textual (`105/105`, `DIFERENCAS=0`). Onze fichas têm `situacao: desconhecida` porque a fonte não entregou uma versão `Current` verificável; uma ficha foi marcada `revogada` por declaração explícita do Senado. Isso não é uma garantia de vigência para as desconhecidas.
 
 ## Como consultar
 

@@ -4,7 +4,7 @@ import csv
 import json
 import re
 import time
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -48,11 +48,30 @@ def main() -> int:
             vides_for_rule = ((senate[0].get("vides") or {}).get("vide", []) if senate else [])
             if isinstance(vides_for_rule, dict):
                 vides_for_rule = [vides_for_rule]
+            revogacao = next(
+                (
+                    item for item in vides_for_rule
+                    if "revogação permanente da norma no todo" in str(item.get("comentario", "")).casefold()
+                ),
+                None,
+            )
+            revogacao_efetiva = None
+            if revogacao:
+                published = revogacao.get("datapub")
+                if published:
+                    effective_days = re.search(r"entra em vigor (\d+) dias", str(revogacao.get("nota", "")))
+                    revogacao_efetiva = datetime.strptime(published, "%d/%m/%Y").date() + timedelta(
+                        days=int(effective_days.group(1)) if effective_days else 0
+                    )
             # Absence of a Current compilation is not evidence that a norm is
             # vigente.  Keep it unknown until an official source explicitly
             # confirms the current version; Senate relations alone do not
             # establish the complete vigency state.
-            if not current:
+            if (senate and senate[0].get("identificacao", {}).get("situacao") == "R") or (
+                revogacao_efetiva and revogacao_efetiva <= date.today()
+            ):
+                situacao = "revogada"
+            elif not current:
                 situacao = "desconhecida"
             elif revoked_markers:
                 situacao = "parcial"
@@ -61,7 +80,7 @@ def main() -> int:
             vides = vides_for_rule
             if isinstance(vides, dict):
                 vides = [vides]
-            results.append({"urn": row["urn"], "senado_consultado": senate_ok, "senado_atualizado_em": (senate[0].get("dataAtualizacao") if senate else None), "relacoes_senado": len(vides), "normas_current": bool(current), "vigencia_verificada_em": date.today().isoformat(), "situacao": situacao, "fonte_vigencia": "normas.leg.br compilação Current; relações do Senado apenas como evidência auxiliar"})
+            results.append({"urn": row["urn"], "senado_consultado": senate_ok, "senado_atualizado_em": (senate[0].get("dataAtualizacao") if senate else None), "relacoes_senado": len(vides), "normas_current": bool(current), "vigencia_verificada_em": date.today().isoformat(), "situacao": situacao, "revogacao_por": (revogacao.get("nomeNormaPosterior") if revogacao else None), "revogacao_efetiva_em": (revogacao_efetiva.isoformat() if revogacao_efetiva else None), "fonte_vigencia": "Senado situacao/declaração explícita; normas.leg.br Current quando disponível"})
         except Exception as exc:
             failures.append({"urn": row["urn"], "erro": str(exc)})
         time.sleep(1.05)

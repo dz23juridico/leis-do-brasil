@@ -25,7 +25,7 @@ def main() -> None:
                 key = key.strip()
                 meta[key] = value.strip()
                 order.append(key)
-        updates = {"status": evidence_item["situacao"], "situacao": evidence_item["situacao"], "vigencia_verificada_em": evidence_item["vigencia_verificada_em"], "fonte_vigencia": evidence_item["fonte_vigencia"], "senado_atualizado_em": evidence_item["senado_atualizado_em"], "relacoes_senado": evidence_item["relacoes_senado"]}
+        updates = {"status": evidence_item["situacao"], "situacao": evidence_item["situacao"], "vigencia_verificada_em": evidence_item["vigencia_verificada_em"], "fonte_vigencia": evidence_item["fonte_vigencia"], "senado_atualizado_em": evidence_item["senado_atualizado_em"], "relacoes_senado": evidence_item["relacoes_senado"], "revogacao_por": evidence_item.get("revogacao_por"), "revogacao_efetiva_em": evidence_item.get("revogacao_efetiva_em")}
         for key, value in updates.items():
             if key not in order:
                 order.append(key)
@@ -34,11 +34,16 @@ def main() -> None:
         item["situacao"] = evidence_item["situacao"]
         item["vigencia_verificada_em"] = evidence_item["vigencia_verificada_em"]
         item["fonte_vigencia"] = evidence_item["fonte_vigencia"]
-    manifest["vigencia"] = {"verificadas": len(evidence), "vigentes": sum(x["situacao"] == "vigente" for x in evidence.values()), "parciais": sum(x["situacao"] == "parcial" for x in evidence.values()), "metodo": "compilação Current do normas.leg.br + relações do Senado; marcador explícito de artigo/parágrafo revogado gera parcial"}
+        if evidence_item.get("revogacao_por"):
+            item["revogacao_por"] = evidence_item["revogacao_por"]
+            item["revogacao_efetiva_em"] = evidence_item.get("revogacao_efetiva_em")
+    manifest["vigencia"] = {"verificadas": len(evidence), "vigentes": sum(x["situacao"] == "vigente" for x in evidence.values()), "parciais": sum(x["situacao"] == "parcial" for x in evidence.values()), "revogadas": sum(x["situacao"] == "revogada" for x in evidence.values()), "desconhecidas": sum(x["situacao"] == "desconhecida" for x in evidence.values()), "metodo": "Current explícito do normas.leg.br; situação/declaração explícita do Senado; marcador de dispositivo revogado gera parcial"}
     Path("manifesto.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"APLICADAS={len(evidence)}")
     print(f"VIGENTES={manifest['vigencia']['vigentes']}")
     print(f"PARCIAIS={manifest['vigencia']['parciais']}")
+    print(f"REVOGADAS={manifest['vigencia']['revogadas']}")
+    print(f"DESCONHECIDAS={manifest['vigencia']['desconhecidas']}")
 
 
 if __name__ == "__main__":
