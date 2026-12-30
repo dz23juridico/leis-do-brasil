@@ -1,15 +1,15 @@
 {
-  "commit": "901ad2dfa3eeebf38f728f838db051bdb55054bc",
+  "commit": "1b6637c8872b939a72a66cc39344a29b4d664662",
   "auditor": "Codex - auditoria independente",
   "resultado": "partial",
   "achados": [
     {
       "id": "A-001",
       "severidade": "alta",
-      "arquivo": "scripts/portao_qualidade.py:43-68; manifesto.json:unknown=12",
-      "reproducao": "python scripts/portao_qualidade.py -> NORMAS=105, FALHAS_PORTAO=0, VIGENCIA_PENDENTE=12, exit 1 no SHA 5807a6bc535b94cfcb785aec7a9d8ef49c810664",
-      "impacto": "O gate de vigencia nao confirma explicitamente todas as 105 normas.",
-      "correcao": "Confirmar oficialmente as 12 normas pendentes ou exclui-las do pacote aprovado e rerodar o portao.",
+      "arquivo": "scripts/portao_qualidade.py:43-68; manifesto.json:unknown=11; acervo/11034.md:frontmatter",
+      "reproducao": "python scripts/portao_qualidade.py -> NORMAS=105, FALHAS_PORTAO=0, VIGENCIA_PENDENTE=11, exit 1; Decreto 11.034/2022 -> situacao=revogada, revogacao_efetiva_em=2026-11-02, respaldado por Senado HTTP 200 em 30/12/2026 14:32:03 GMT: Declaracao de Revogacao Permanente da Norma no Todo pelo Decreto 13.135/2026",
+      "impacto": "O gate de vigencia ainda nao confirma explicitamente as 11 normas restantes.",
+      "correcao": "Confirmar oficialmente as 11 normas pendentes ou exclui-las do pacote aprovado e rerodar o portao; manter 11034 como revogada.",
       "status": "aberto"
     },
     {
