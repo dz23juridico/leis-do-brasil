@@ -1588,6 +1588,7 @@
     "verificadas": 105,
     "vigentes": 27,
     "parciais": 66,
-    "metodo": "compilação Current do normas.leg.br + relações do Senado; marcador explícito de artigo/parágrafo revogado gera parcial"
+    "desconhecidas": 12,
+    "metodo": "compilação Current explícita do normas.leg.br; relações do Senado são evidência auxiliar; marcador explícito de artigo/parágrafo revogado gera parcial"
   }
 }
