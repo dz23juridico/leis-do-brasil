@@ -3,7 +3,7 @@
 Status: pré-release público parcial; não é aprovação final da Fase 1.
 
 - Branch: `acervo/v4`.
-- Release: [`v0.1.0-rc.1`](https://github.com/dz23juridico/leis-do-brasil/releases/tag/v0.1.0-rc.1), prerelease.
+- Release atual: [`v0.1.0-rc.2`](https://github.com/dz23juridico/leis-do-brasil/releases/tag/v0.1.0-rc.2), prerelease. O `rc.1` permanece como histórico.
 - PR: [#1](https://github.com/dz23juridico/leis-do-brasil/pull/1).
 - Pacote pesquisável: `acervo/`, um Markdown por norma.
 - Manifesto: `manifesto.json`.
@@ -13,4 +13,4 @@ Status: pré-release público parcial; não é aprovação final da Fase 1.
 
 Antes de instalar, conferir o commit e o SHA-256 do arquivo baixado do GitHub. A Fase 2 entregará o SQLite e o MCP local.
 
-Evidência do download da release: `registros/prova-fase1-release.txt`.
+Evidência do download da release atual: `registros/prova-fase1-release-rc2.txt`.
