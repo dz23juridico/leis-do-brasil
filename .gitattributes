@@ -1,0 +1,6 @@
+scripts/ export-ignore
+registros/ export-ignore
+docs/ export-ignore
+ESTADO.md export-ignore
+progresso.json export-ignore
+PRECISO_DO_DONO.md export-ignore

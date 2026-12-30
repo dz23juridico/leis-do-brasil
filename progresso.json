@@ -1,0 +1,24 @@
+{
+  "schema": "dz23.goal-v4.progresso.v1",
+  "pesos_fase": {"0": 2, "1": 18, "2": 18, "3": 20, "4": 12, "5": 10, "6": 12, "7": 8},
+  "etapas": [
+    {
+      "fase": 0,
+      "etapa": "partida",
+      "peso": 2,
+      "resultado_esperado": "branch acervo/v4, disco medido, acesso de escrita confirmado e estado inicial documentado",
+      "estado": "passou",
+      "comando_da_prova": "git branch --show-current; Get-PSDrive C; Test-Path ESTADO.md",
+      "prova": {"codigo_de_saida": 0, "commit": "3d3b51d7f45f8b6f8e0b4891da1c811fead495a5", "inicio": "2026-12-30T09:00:00-03:00", "fim": "2026-12-30T09:01:00-03:00", "arquivo_de_saida": "registros/prova-fase0.txt", "sha256_da_saida": "70F84195A0F3231B7CCA5A3700DD7F75E81CD1A8E9EA76856C5E0D3C5B02BD69"}
+    },
+    {"fase": 1, "etapa": "coleta-inventario", "peso": 10, "resultado_esperado": "lista fechada das 105 normas e origens fixadas", "estado": "passou", "comando_da_prova": "python scripts/verificar_essenciais.py", "prova": {"codigo_de_saida": 0, "commit": "3d3b51d7f45f8b6f8e0b4891da1c811fead495a5", "inicio": "2026-12-30T09:10:00-03:00", "fim": "2026-12-30T09:16:16-03:00", "arquivo_de_saida": "registros/prova-fase1-inventario.txt", "sha256_da_saida": "D2749E1872094C6772EA72BF3C946368CA94F09F7DC895C398CCD7002381B8E3"}},
+    {"fase": 1, "etapa": "coleta-fontes", "peso": 10, "resultado_esperado": "textos oficiais baixados para as 105 normas ou pendências documentadas", "estado": "passou", "comando_da_prova": "python scripts/conferir_fontes.py", "prova": {"codigo_de_saida": 0, "commit": "3d3b51d7f45f8b6f8e0b4891da1c811fead495a5", "inicio": "2026-12-30T09:19:00-03:00", "fim": "2026-12-30T10:33:12-03:00", "arquivo_de_saida": "registros/prova-fase1-fontes.txt", "sha256_da_saida": "F72BEE1D1980CA9A68A4C4D019419089F56D4683931314DB3313E6473BF9BFFC"}},
+    {"fase": 1, "etapa": "qualidade-portao", "peso": 12.5, "resultado_esperado": "105 normas sem defeito do portão e com selo e vigência verificada", "estado": "nao_iniciada", "comando_da_prova": "python scripts/portao_qualidade.py", "prova": {}},
+    {"fase": 1, "etapa": "qualidade-duplicatas", "peso": 12.5, "resultado_esperado": "zero chaves repetidas e fusão de evidências idempotente", "estado": "nao_iniciada", "comando_da_prova": "python scripts/verificar_duplicatas.py", "prova": {}},
+    {"fase": 1, "etapa": "pacote-acervo", "peso": 7.5, "resultado_esperado": "acervo com limites de caminho, tamanho e entradas verificados", "estado": "nao_iniciada", "comando_da_prova": "python scripts/empacotar.py", "prova": {}},
+    {"fase": 1, "etapa": "pacote-documentacao", "peso": 7.5, "resultado_esperado": "README, LICENSE, NOTICE, FONTES e manifesto consistentes", "estado": "passou", "comando_da_prova": "python scripts/verificar_documentacao.py", "prova": {"codigo_de_saida": 0, "commit": "3d3b51d7f45f8b6f8e0b4891da1c811fead495a5", "inicio": "2026-12-30T10:20:00-03:00", "fim": "2026-12-30T10:33:30-03:00", "arquivo_de_saida": "registros/prova-fase1-documentacao.txt", "sha256_da_saida": "A704896F16837B06A80013F4DD10E994D62557243A7381C406F8BD1838CC4966"}},
+    {"fase": 1, "etapa": "aceite-busca", "peso": 15, "resultado_esperado": "40 buscas passam nas três ordens e limites do app", "estado": "nao_iniciada", "comando_da_prova": "python scripts/aceite_fase1.py", "prova": {}},
+    {"fase": 1, "etapa": "aceite-conferencia", "peso": 15, "resultado_esperado": "105 textos completos comparados com fonte oficial", "estado": "nao_iniciada", "comando_da_prova": "python scripts/conferir_textos.py", "prova": {}},
+    {"fase": 1, "etapa": "auditoria", "peso": 10, "resultado_esperado": "auditoria externa aprovada ou aprovada com ressalvas sem achado alto/crítico", "estado": "nao_iniciada", "comando_da_prova": "python scripts/conferir_auditoria.py 1", "prova": {}}
+  ]
+}
