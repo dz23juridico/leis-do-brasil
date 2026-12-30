@@ -41,11 +41,15 @@ def main() -> int:
             encodings = metadata.get("encoding", [])
             if isinstance(encodings, dict):
                 encodings = [encodings]
+            encodings = [item for item in encodings if isinstance(item, dict)]
             current = [x for x in encodings if x.get("version") == "Current" or x.get("additionalType") == "CompilacaoMonoVigenteNaCD"]
             text = (Path("acervo") / f"{row['slug']}.md").read_text(encoding="utf-8")
             body = text.split("\n---\n", 1)[1] if "\n---\n" in text else text
             revoked_markers = len(re.findall(r"(?mi)^(?:Art\.|§|Parágrafo).*revogad", body))
-            vides_for_rule = ((senate[0].get("vides") or {}).get("vide", []) if senate else [])
+            senate_doc = senate[0] if senate else {}
+            if not isinstance(senate_doc, dict):
+                senate_doc = {}
+            vides_for_rule = ((senate_doc.get("vides") or {}).get("vide", []))
             if isinstance(vides_for_rule, dict):
                 vides_for_rule = [vides_for_rule]
             revogacao = next(
@@ -67,7 +71,8 @@ def main() -> int:
             # vigente.  Keep it unknown until an official source explicitly
             # confirms the current version; Senate relations alone do not
             # establish the complete vigency state.
-            if (senate and senate[0].get("identificacao", {}).get("situacao") == "R") or (
+            identificacao = senate_doc.get("identificacao") or {}
+            if (identificacao.get("situacao") == "R") or (
                 revogacao_efetiva and revogacao_efetiva <= date.today()
             ):
                 situacao = "revogada"
@@ -80,7 +85,7 @@ def main() -> int:
             vides = vides_for_rule
             if isinstance(vides, dict):
                 vides = [vides]
-            results.append({"urn": row["urn"], "senado_consultado": senate_ok, "senado_atualizado_em": (senate[0].get("dataAtualizacao") if senate else None), "relacoes_senado": len(vides), "normas_current": bool(current), "vigencia_verificada_em": date.today().isoformat(), "situacao": situacao, "revogacao_por": (revogacao.get("nomeNormaPosterior") if revogacao else None), "revogacao_efetiva_em": (revogacao_efetiva.isoformat() if revogacao_efetiva else None), "fonte_vigencia": "Senado situacao/declaração explícita; normas.leg.br Current quando disponível"})
+            results.append({"urn": row["urn"], "senado_consultado": senate_ok, "senado_atualizado_em": senate_doc.get("dataAtualizacao"), "relacoes_senado": len(vides), "normas_current": bool(current), "vigencia_verificada_em": date.today().isoformat(), "situacao": situacao, "revogacao_por": (revogacao.get("nomeNormaPosterior") if revogacao else None), "revogacao_efetiva_em": (revogacao_efetiva.isoformat() if revogacao_efetiva else None), "fonte_vigencia": "Senado situacao/declaração explícita; normas.leg.br Current quando disponível"})
         except Exception as exc:
             failures.append({"urn": row["urn"], "erro": str(exc)})
         time.sleep(1.05)

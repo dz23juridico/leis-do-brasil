@@ -1,5 +1,5 @@
 {
-  "commit": "ad819369d5c58541b53b2e4860ffd7ba827e9e1c",
+  "commit": "1b78724030687eaffe96b49e29f8d7b6062a62fe",
   "auditor": "Codex - auditoria independente",
   "resultado": "partial",
   "achados": [
@@ -7,7 +7,7 @@
       "id": "A-001",
       "severidade": "alta",
       "arquivo": "scripts/portao_qualidade.py:43-68; manifesto.json:unknown=11; acervo/11034.md:frontmatter",
-      "reproducao": "python scripts/portao_qualidade.py no HEAD ad819369 -> NORMAS=105, FALHAS_PORTAO=0, VIGENCIA_PENDENTE=11, exit 1; Decreto 11.034/2022 -> situacao=revogada, revogacao_efetiva_em=2026-11-02, respaldado por Senado HTTP 200 em 30/12/2026 14:32:03 GMT: Declaracao de Revogacao Permanente da Norma no Todo pelo Decreto 13.135/2026",
+      "reproducao": "python scripts/portao_qualidade.py no HEAD 1b787240 -> NORMAS=105, FALHAS_PORTAO=0, VIGENCIA_PENDENTE=11, exit 1; manifesto.json -> desconhecidas=11; acervo/11034.md -> status=revogada, situacao=revogada, vigencia_verificada_em=2026-12-30",
       "impacto": "O gate de vigencia ainda nao confirma explicitamente as 11 normas restantes.",
       "correcao": "Confirmar oficialmente as 11 normas pendentes ou exclui-las do pacote aprovado e rerodar o portao; manter 11034 como revogada.",
       "status": "aberto"
@@ -16,7 +16,7 @@
       "id": "A-002",
       "severidade": "media",
       "arquivo": "scripts/verificar_duplicatas.py:25-31",
-      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0; python scripts/verificar_equivalencia.py -> PARES_AVALIADOS=5460, CANDIDATOS_EQUIVALENCIA_LEXICAL=0, DECISAO_AUTOMATICA=NAO_REMOVE, exit 0",
+      "reproducao": "no HEAD 1b787240: python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0; python scripts/verificar_equivalencia.py -> PARES_AVALIADOS=5460, CANDIDATOS_EQUIVALENCIA_LEXICAL=0, DECISAO_AUTOMATICA=NAO_REMOVE, exit 0",
       "impacto": "A triagem lexical nao encontrou candidatos, mas equivalencia semantica humana continua NOT_TESTED.",
       "correcao": "Executar revisao semantica humana independente ou registrar formalmente essa limitacao no criterio de aceite.",
       "status": "aberto"
@@ -24,8 +24,8 @@
     {
       "id": "A-003",
       "severidade": "media",
-      "arquivo": "registros/prova-fase1-release-rc2.txt:1-14; HEAD ad819369d5c58541b53b2e4860ffd7ba827e9e1c",
-      "reproducao": "A prova de release informa RELEASE_HEAD=960fb3e02b3a9f3f9ddf78409bbc23a1d53dfac6, enquanto o HEAD auditado e ad819369d5c58541b53b2e4860ffd7ba827e9e1c.",
+      "arquivo": "registros/prova-fase1-release-rc2.txt:1-14; HEAD 1b78724030687eaffe96b49e29f8d7b6062a62fe",
+      "reproducao": "A prova local de release informa RELEASE_HEAD=960fb3e02b3a9f3f9ddf78409bbc23a1d53dfac6, enquanto o HEAD auditado e 1b78724030687eaffe96b49e29f8d7b6062a62fe.",
       "impacto": "O PASS de publicacao/download esta comprovado para a release rc.2, mas nao esta vinculado ao HEAD atual.",
       "correcao": "Reexecutar e registrar o download da release ou snapshot correspondente ao HEAD atual.",
       "status": "aberto"
