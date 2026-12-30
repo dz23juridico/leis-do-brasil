@@ -1,0 +1,9 @@
+COMMAND=python -m pytest -q tests/test_fase2_python.py
+EXIT_CODE=0
+RESULT=Pytest: 9 passed in 2.90s
+COMMAND=python scripts/aceite_fase2.py
+EXIT_CODE=0
+NORMAS=105
+DISPOSITIVOS=14368
+FALHAS=0
+ACEITE=PASS

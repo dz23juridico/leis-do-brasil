@@ -1,0 +1,12 @@
+{
+  "schema": "dz23.contrato.fase2.v1",
+  "casos": [
+    {"id": "f2-cdc-54", "entrada": "Art. 54 do CDC", "esperado": "resolver a chave art-54"},
+    {"id": "f2-cdc-54-a", "entrada": "Art. 54-A do CDC", "esperado": "resolver a chave art-54-a sem colidir com art-54"},
+    {"id": "f2-citacao-confirmada", "entrada": "texto literal retornado pelo banco", "esperado": "confirmada"},
+    {"id": "f2-citacao-diferente", "entrada": "texto adulterado", "esperado": "texto_diferente"},
+    {"id": "f2-citacao-ausente", "entrada": "dispositivo inexistente", "esperado": "nao_encontrada"},
+    {"id": "f2-citacao-revogada", "entrada": "Decreto 11.034/2022", "esperado": "revogada"},
+    {"id": "f2-citacao-sem-dado", "entrada": "sem trecho fornecido", "esperado": "sem_dado"}
+  ]
+}

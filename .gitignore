@@ -6,4 +6,6 @@ registros/oficial-normas/
 registros/*.jsonl
 registros/coleta.jsonl
 dados/*.sqlite
+leis-essencial-*.sqlite
+leis-essencial-*.sqlite.manifest.json
 *.tar.gz
