@@ -1,5 +1,5 @@
 {
-  "commit": "5807a6bc535b94cfcb785aec7a9d8ef49c810664",
+  "commit": "dc34a11e54c5eed0198d75bb5efd8b99f1f835c2",
   "auditor": "Codex - auditoria independente",
   "resultado": "partial",
   "achados": [
@@ -16,18 +16,9 @@
       "id": "A-002",
       "severidade": "media",
       "arquivo": "scripts/verificar_duplicatas.py:25-31",
-      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0 no SHA 5807a6bc535b94cfcb785aec7a9d8ef49c810664",
+      "reproducao": "python scripts/verificar_duplicatas.py -> TEXTOS_EXATOS_DUPLICADOS=0, IDEMPOTENCIA=PASS, EQUIVALENCIA_SEMANTICA=NAO_TESTADA, exit 0 no SHA dc34a11e54c5eed0198d75bb5efd8b99f1f835c2",
       "impacto": "A verificacao nao cobre duplicatas semanticamente equivalentes.",
       "correcao": "Executar uma verificacao semantica independente ou registrar formalmente essa limitacao no criterio de aceite.",
-      "status": "aberto"
-    },
-    {
-      "id": "A-003",
-      "severidade": "baixa",
-      "arquivo": "scripts/aceite_fase1.py:saida de execucao",
-      "reproducao": "python scripts/aceite_fase1.py -> CASOS=40, COBERTURA_NORMAS=40/105, CHECKS=120, CASOS_PASSARAM=40, exit 0 no SHA 5807a6bc535b94cfcb785aec7a9d8ef49c810664",
-      "impacto": "O aceite passa, mas os casos exercitam 40 das 105 normas; nao ha cobertura individual completa do corpus.",
-      "correcao": "Ampliar os casos para cobrir todas as normas ou declarar cobertura representativa como limite aceito.",
       "status": "aberto"
     }
   ]
