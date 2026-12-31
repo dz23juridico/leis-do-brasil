@@ -1,0 +1,5 @@
+COMMAND=python scripts/conferir_auditoria.py 2
+EXIT_CODE=0
+AUDITORIA=PASS commit=f13274f65f178e33b9dbbea060d9f3a380789267 auditor=Codex achados=1
+RESULTADO=aprovado_com_ressalvas
+RESSALVA=média: aceite --pacote escreve o SQLite e manifesto; auditoria executou em cópia temporária

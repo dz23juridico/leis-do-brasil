@@ -1,0 +1,4 @@
+COMMAND=node --check js/reader.mjs; node --check mcp/server.mjs; node js/test_client.mjs
+EXIT_CODE=0
+RESULT={"buscar":20,"dispositivo":8874,"redacao":true,"citacao":"confirmada"}
+MCP=PASS

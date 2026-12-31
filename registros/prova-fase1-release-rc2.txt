@@ -1,0 +1,14 @@
+RELEASE=v0.1.0-rc.2
+{"isDraft":false,"isPrerelease":true,"tagName":"v0.1.0-rc.2","targetCommitish":"acervo/v4","url":"https://github.com/dz23juridico/leis-do-brasil/releases/tag/v0.1.0-rc.2"}
+RELEASE_CLONE=C:\Users\lmpra\AppData\Local\DZ23\verify-release-v0.1.0-rc.2
+RELEASE_HEAD=960fb3e02b3a9f3f9ddf78409bbc23a1d53dfac6
+ACERVO_COUNT=105
+status: "revogada"
+revogacao_efetiva_em: "2026-11-02"
+CASOS=105
+NORMAS=105
+COBERTURA_NORMAS=105/105
+CHECKS=315
+FALHAS=0
+COBERTURA_TOTAL=PASS
+RELEASE_COVERAGE_EXIT=0

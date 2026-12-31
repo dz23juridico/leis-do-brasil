@@ -1,0 +1,13 @@
+# DZ23 Leis do Brasil
+
+Base local de normas federais brasileiras para uso por sistemas de IA.
+
+- Corpus: `acervo/*.md`; um arquivo por norma, com frontmatter YAML.
+- Fonte textual: normas.leg.br, com licença indicada em cada arquivo.
+- Evidência: `registros/conferencia.csv` e `manifesto.json`.
+- Estado de vigência: `vigente`, `parcial` ou `desconhecida`; desconhecida nunca deve ser tratada como vigente.
+- Pacote atual: Fase 1 Essential, 105 normas federais.
+- Limitação: o pacote ainda não cobre legislação estadual/municipal, jurisprudência ou atos regulatórios.
+- Limitação: doze normas aguardam confirmação explícita de vigência e o pacote não deve ser apresentado como completo.
+
+Para citar, sempre retorne o arquivo, a norma, o artigo/dispositivo e a URL oficial do frontmatter.

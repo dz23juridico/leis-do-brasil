@@ -1,0 +1,17 @@
+scripts/ export-ignore
+registros/ export-ignore
+*.txt text eol=lf
+*.json text eol=lf
+docs/ export-ignore
+auditorias/ export-ignore
+README.md export-ignore
+NOTICE.md export-ignore
+ENTREGA_APP.md export-ignore
+CONTRIBUTING.md export-ignore
+SECURITY.md export-ignore
+CHANGELOG.md export-ignore
+llms.txt export-ignore
+CITATION.cff export-ignore
+ESTADO.md export-ignore
+progresso.json export-ignore
+PRECISO_DO_DONO.md export-ignore

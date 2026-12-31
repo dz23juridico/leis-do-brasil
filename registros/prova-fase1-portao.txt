@@ -1,0 +1,6 @@
+NORMAS=105
+FALHAS_PORTAO=0
+VIGENCIA_PENDENTE=12
+FAIL=vigencia n�o verificada para todas as normas
+COMMIT=fd3cfe6853cbdda1663c98abee0a4218040ec421
+PORTAO_EXIT=1

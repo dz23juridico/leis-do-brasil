@@ -1,0 +1,7 @@
+COMMAND=python scripts/verificar_vigencia.py + python scripts/aplicar_vigencia.py
+VERIFICADAS=105
+VIGENTES=27
+PARCIAIS=66
+REVOGADAS=1
+DESCONHECIDAS=11
+{"urn": "urn:lex:br:federal:decreto:2022-04-05;11034", "senado_consultado": true, "senado_atualizado_em": "2022-07-26T15:58:49Z", "relacoes_senado": 1, "normas_current": false, "vigencia_verificada_em": "2026-12-30", "situacao": "revogada", "revogacao_por": "Decreto nº 13.135 de 09/10/2026", "revogacao_efetiva_em": "2026-11-02", "fonte_vigencia": "Senado situacao/declaração explícita; normas.leg.br Current quando disponível"}
